@@ -128,7 +128,7 @@ export default function Home() {
       {/* Divisions & Capabilities Section */}
       <RevealOnScroll>
         <div id="divisions" className="scroll-mt-24">
-          <DivisionsSection activeFilter={activeFilter} />
+          <DivisionsSection  />
         </div>
       </RevealOnScroll>
     </div>
