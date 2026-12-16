@@ -9,6 +9,7 @@ const DIVISIONS = [
   "Immigration Documentation USA Only",
   "Domestic and Commercial Construction",
   "Transportation",
+  "Webform",
 ] as const;
 
 type Division = (typeof DIVISIONS)[number];
@@ -30,18 +31,41 @@ export default function InquiryFormPage() {
     setSubmitting(true);
 
     try {
-      // Replace this block with your API endpoint or Server Action:
-      // const res = await fetch("/api/inquiries", {
-      //   method: "POST",
-      //   headers: { "Content-Type": "application/json" },
-      //   body: JSON.stringify({ name, phone, email, division, description }),
-      // });
-      // if (!res.ok) throw new Error("Failed to submit inquiry.");
+      const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+      if (!accessKey) {
+        throw new Error("Web3Forms access key is missing in .env.local");
+      }
+
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New Meridian Group Inquiry — ${division}`,
+          from_name: "Meridian Group Website",
+          name,
+          phone,
+          email,
+          division,
+          message: description,
+        }),
+      });
+
+      const data = (await res.json()) as { success?: boolean; message?: string };
+
+      if (!res.ok || !data.success) {
+        throw new Error(data.message || "Failed to send inquiry.");
+      }
 
       setSubmitted(true);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Something went wrong. Please try again."
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again."
       );
     } finally {
       setSubmitting(false);
@@ -70,7 +94,7 @@ export default function InquiryFormPage() {
           <div className="bg-blue-50 border border-blue-200 rounded-xl p-5 text-sm text-[#0F172A] space-y-4">
             <p>
               Thank you, <strong>{name}</strong>. Your inquiry for{" "}
-              <strong>{division}</strong> has been received.
+              <strong>{division}</strong> has been sent.
             </p>
             <button
               type="button"
