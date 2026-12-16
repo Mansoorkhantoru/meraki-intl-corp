@@ -22,7 +22,7 @@ export default function MeridianChatbot() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "model",
-      text: "Hello! I'm the Meridian Group assistant. How can I help you with our divisions today?",
+      text: "Hello! I'm the Meraki intl corp Group assistant. How can I help you with our divisions today?",
     },
   ]);
 
@@ -86,7 +86,7 @@ export default function MeridianChatbot() {
           <div className="bg-[#0F172A] text-white px-4 py-3.5 flex items-center justify-between">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-widest text-[#dd1c3f]">
-                MERIDIAN GROUP AI
+                MERAKI INTL CORP GROUP AI
               </p>
               <p className="text-sm font-bold">Practice &amp; Service Assistant</p>
             </div>
@@ -176,7 +176,7 @@ export default function MeridianChatbot() {
           className="inline-flex items-center gap-2 bg-[#063e63] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-full shadow-lg transition cursor-pointer"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-300" />
-          <span>Ask Meridian AI</span>
+          <span>Ask Meraki AI</span>
         </button>
       )}
     </div>

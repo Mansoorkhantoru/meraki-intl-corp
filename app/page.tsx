@@ -22,7 +22,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-gray-900 font-sans overflow-x-clip">
       {/* Main Hero Section */}
-      <main className="max-w-7xl mx-auto px-8 py-14 lg:py-20">
+      <main className="max-w-7xl mx-auto px-8 py-14 lg:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column (Text, Buttons & Quick Filters) */}
           <div className="lg:col-span-7 flex flex-col items-start">
@@ -42,7 +42,7 @@ export default function Home() {
 
             {/* Subtitle / Description */}
             <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mb-8">
-              Meridian Group unites enterprise software engineering, commercial
+              Meraki Group unites enterprise software engineering, commercial
               construction, and corporate immigration compliance under a single
               governance standard. Select your division below to connect directly
               with a practice lead.
@@ -74,11 +74,11 @@ export default function Home() {
           <div className="lg:col-span-5">
             <div className="bg-white rounded-2xl p-3.5 shadow-lg shadow-gray-200/60 border border-gray-100">
               {/* Building Image */}
-              <div className="overflow-hidden rounded-xl aspect-4/3 bg-slate-900">
+              <div className="overflow-hidden rounded-xl aspect-3/3 bg-slate-900">
                 <img
-                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80"
+                  src="/hero.webp"
                   alt="Corporate Glass Building at Dusk"
-                  className="w-full h-full object-cover"
+                  className="w-full h-[100%] "
                 />
               </div>
 
