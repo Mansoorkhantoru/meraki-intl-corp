@@ -1,12 +1,15 @@
 import React from "react";
 import Link from "next/link";
 import RevealOnScroll from "@/components/RevealOnScroll";
+
 interface SquareRouteCard {
   code: string;
   category: string;
   title: string;
   description: string;
   href: string;
+  imageSrc?: string;
+  imageAlt?: string;
   subBadge?: string;
 }
 
@@ -15,17 +18,20 @@ const MAIN_SERVICE_CARDS: SquareRouteCard[] = [
     code: "01",
     category: "Division",
     title: "Transportation",
-    description: "24/7 Truck Dispatching, Uber and Lift Rental Cars.",
+    description: "24/7 Truck Dispatching",
     href: "/divisions/transportation",
-    subBadge: "2 Sub-Services",
+    imageSrc: "/services/transportation.webp",
+    imageAlt: "Transportation and freight dispatch operations",
   },
   {
     code: "02",
     category: "Division",
-    title: "Domestic and Commercial Construction",
+    title: "Residentional & Commercial Construction",
     description:
       "Estimating, Construction, Construction Management Services & Auto Cad Services.",
     href: "/divisions/domestic-and-commercial-construction",
+    imageSrc: "/services/construction.webp",
+    imageAlt: "Residential and commercial construction site",
     subBadge: "4 Sub-Services",
   },
   {
@@ -35,6 +41,8 @@ const MAIN_SERVICE_CARDS: SquareRouteCard[] = [
     description:
       "Custom web platforms, APIs, enterprise software, and scalable digital systems.",
     href: "/divisions/software-development",
+    imageSrc: "/services/software-development.webp",
+    imageAlt: "Software development and engineering workspace",
   },
   {
     code: "04",
@@ -43,6 +51,8 @@ const MAIN_SERVICE_CARDS: SquareRouteCard[] = [
     description:
       "Search optimization (SEO), paid campaigns, and B2B/B2C lead generation.",
     href: "/divisions/digital-marketing",
+    imageSrc: "/services/digital-marketing.webp",
+    imageAlt: "Digital marketing analytics and campaigns",
   },
   {
     code: "05",
@@ -51,6 +61,8 @@ const MAIN_SERVICE_CARDS: SquareRouteCard[] = [
     description:
       "Online storefronts, catalog management, payments, and order workflows.",
     href: "/divisions/e-commerce-solution",
+    imageSrc: "/services/e-commerce-solution.webp",
+    imageAlt: "E-commerce storefront and order management",
   },
   {
     code: "06",
@@ -59,6 +71,8 @@ const MAIN_SERVICE_CARDS: SquareRouteCard[] = [
     description:
       "Dedicated US immigration documentation preparation and filing support.",
     href: "/divisions/immigration-documentation-usa-only",
+    imageSrc: "/services/immigration-usa.webp",
+    imageAlt: "US immigration documentation and compliance",
   },
 ];
 
@@ -71,14 +85,14 @@ const SUB_SERVICE_CARDS: SquareRouteCard[] = [
       "Continuous freight load sourcing, route planning, and live carrier dispatch.",
     href: "/divisions/transportation/24-7-truck-dispatching",
   },
-  {
-    code: "01.b",
-    category: "Transportation",
-    title: "Uber and Lift Rental Cars",
-    description:
-      "Rideshare-ready vehicles with flexible rental plans and maintenance support.",
-    href: "/divisions/transportation/uber-and-lift-rental-cars",
-  },
+  // {
+  //   code: "01.b",
+  //   category: "Transportation",
+  //   title: "Uber and Lift Rental Cars",
+  //   description:
+  //     "Rideshare-ready vehicles with flexible rental plans and maintenance support.",
+  //   href: "/divisions/transportation/uber-and-lift-rental-cars",
+  // },
   {
     code: "02.a",
     category: "Construction",
@@ -120,7 +134,7 @@ export default function ServicesPage() {
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-gray-200/80 mb-12">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D63DC] mb-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#dd1c3f] mb-2">
               ALL SERVICES DIRECTORY
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
@@ -129,13 +143,13 @@ export default function ServicesPage() {
           </div>
           <Link
             href="/"
-            className="text-sm font-semibold text-[#1D63DC] hover:underline"
+            className="text-sm font-semibold text-[#dd1c3f] hover:underline"
           >
             ← Back to Home
           </Link>
         </div>
 
-        {/* Section 1: 6 Main Divisions (Square Cards) */}
+        {/* Section 1: 6 Main Divisions (Square Cards with WebP Images) */}
         <RevealOnScroll>
           <div className="mb-16">
             <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-5">
@@ -147,23 +161,30 @@ export default function ServicesPage() {
                 <Link
                   key={card.href}
                   href={card.href}
-                  className="group bg-white border border-gray-200 hover:border-[#1D63DC] rounded-2xl p-6 aspect-square flex flex-col justify-between shadow-2xs hover:shadow-md transition"
+                  className="group bg-white border border-gray-200 hover:border-[#1D63DC] rounded-2xl p-5 flex flex-col justify-between shadow-2xs hover:shadow-md transition overflow-hidden"
                 >
-                  {/* Top Row */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="w-10 h-10 rounded-xl bg-blue-50 text-[#1D63DC] text-sm font-extrabold flex items-center justify-center">
-                      {card.code}
-                    </span>
-                    {card.subBadge && (
-                      <span className="text-[11px] font-semibold text-[#1D63DC] bg-blue-50/70 border border-blue-100 px-2.5 py-1 rounded-full">
-                        {card.subBadge}
-                      </span>
+                  <div>
+                    {/* WebP Image Banner */}
+                    {card.imageSrc && (
+                      <div className="relative h-40 w-full rounded-xl overflow-hidden bg-slate-100 mb-4">
+                        <img
+                          src={card.imageSrc}
+                          alt={card.imageAlt ?? card.title}
+                          className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                        <span className="absolute top-2.5 left-2.5 w-8 h-8 rounded-lg bg-white/95 text-[#dd1c3f] text-xs font-extrabold flex items-center justify-center shadow-2xs">
+                          {card.code}
+                        </span>
+                        {card.subBadge && (
+                          <span className="absolute top-2.5 right-2.5 text-[11px] font-semibold text-[#dd1c3f] bg-white/95 border border-blue-100 px-2.5 py-0.5 rounded-full shadow-2xs">
+                            {card.subBadge}
+                          </span>
+                        )}
+                      </div>
                     )}
-                  </div>
 
-                  {/* Middle Title & Summary */}
-                  <div className="my-4">
-                    <h3 className="text-lg sm:text-xl font-bold text-[#0F172A] group-hover:text-[#1D63DC] transition mb-2.5">
+                    {/* Title & Summary */}
+                    <h3 className="text-lg sm:text-xl font-bold text-[#0F172A] group-hover:text-[#1D63DC] transition mb-2">
                       {card.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-gray-600 leading-relaxed line-clamp-3">
@@ -172,7 +193,7 @@ export default function ServicesPage() {
                   </div>
 
                   {/* Bottom Action */}
-                  <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs sm:text-sm font-semibold text-[#1D63DC]">
+                  <div className="pt-3 mt-4 border-t border-gray-100 flex items-center justify-between text-xs sm:text-sm font-semibold text-[#dd1c3f]">
                     <span>Open Division</span>
                     <span className="group-hover:translate-x-1 transition-transform">
                       →
@@ -183,52 +204,8 @@ export default function ServicesPage() {
             </div>
           </div>
         </RevealOnScroll>
-        <RevealOnScroll>
-        {/* Section 2: Direct Sub-Services (Square Cards) */}
-        <div>
-          <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-5">
-            Specialized Sub-Services (Direct Access)
-          </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SUB_SERVICE_CARDS.map((sub) => (
-              <Link
-                key={sub.href}
-                href={sub.href}
-                className="group bg-white border border-gray-200 hover:border-[#1D63DC] rounded-2xl p-6 aspect-square flex flex-col justify-between shadow-2xs hover:shadow-md transition"
-              >
-                {/* Top Row */}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 rounded-lg bg-[#0F172A] text-white text-xs font-bold">
-                    {sub.code}
-                  </span>
-                  <span className="text-[11px] font-medium text-gray-500 bg-gray-100 px-2.5 py-1 rounded-md">
-                    {sub.category}
-                  </span>
-                </div>
-
-                {/* Middle Title & Summary */}
-                <div className="my-4">
-                  <h3 className="text-lg font-bold text-[#0F172A] group-hover:text-[#1D63DC] transition mb-2.5">
-                    {sub.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed line-clamp-3">
-                    {sub.description}
-                  </p>
-                </div>
-
-                {/* Bottom Action */}
-                <div className="pt-3 border-t border-gray-100 flex items-center justify-between text-xs sm:text-sm font-semibold text-[#1D63DC]">
-                  <span>View Service Page</span>
-                  <span className="group-hover:translate-x-1 transition-transform">
-                    →
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-        </RevealOnScroll>
+        
       </div>
     </main>
   );

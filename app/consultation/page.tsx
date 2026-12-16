@@ -211,7 +211,7 @@ export default function InquiryFormPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-[#1D63DC] hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold py-3 rounded-lg transition cursor-pointer"
+              className="w-full bg-[#063e63] hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold py-3 rounded-lg transition cursor-pointer"
             >
               {submitting ? "Submitting..." : "Submit"}
             </button>

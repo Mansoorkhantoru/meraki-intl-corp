@@ -85,7 +85,7 @@ export default function MeridianChatbot() {
           {/* Header */}
           <div className="bg-[#0F172A] text-white px-4 py-3.5 flex items-center justify-between">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-blue-400">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-[#dd1c3f]">
                 MERIDIAN GROUP AI
               </p>
               <p className="text-sm font-bold">Practice &amp; Service Assistant</p>
@@ -107,7 +107,7 @@ export default function MeridianChatbot() {
                 key={index}
                 className={`text-xs sm:text-sm rounded-2xl px-3.5 py-2.5 max-w-[85%] leading-relaxed whitespace-pre-line ${
                   msg.role === "user"
-                    ? "ml-auto bg-[#1D63DC] text-white rounded-br-xs"
+                    ? "ml-auto bg-[#dd1c3f] text-white rounded-br-xs"
                     : "bg-white border border-gray-200 text-[#0F172A] rounded-bl-xs shadow-2xs"
                 }`}
               >
@@ -152,7 +152,7 @@ export default function MeridianChatbot() {
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="bg-[#1D63DC] hover:bg-blue-700 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer"
+                className="bg-[#dd1c3f] hover:bg-blue-700 disabled:opacity-50 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-lg transition cursor-pointer"
               >
                 Send
               </button>
@@ -162,7 +162,7 @@ export default function MeridianChatbot() {
               <Link
                 href="/consultation"
                 onClick={() => setOpen(false)}
-                className="text-[#1D63DC] font-semibold hover:underline"
+                className="text-[#063e63] font-semibold hover:underline"
               >
                 Book Consultation →
               </Link>
@@ -173,7 +173,7 @@ export default function MeridianChatbot() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 bg-[#1D63DC] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-full shadow-lg transition cursor-pointer"
+          className="inline-flex items-center gap-2 bg-[#063e63] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-full shadow-lg transition cursor-pointer"
         >
           <span className="w-2 h-2 rounded-full bg-emerald-300" />
           <span>Ask Meridian AI</span>

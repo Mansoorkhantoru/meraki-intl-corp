@@ -38,19 +38,19 @@ const DIVISIONS: DivisionCardItem[] = [
           "Continuous load matching, route optimization, carrier compliance, and live freight tracking.",
         href: "/divisions/transportation/24-7-truck-dispatching",
       },
-      {
-        label: "b",
-        title: "Uber and Lift Rental Cars",
-        description:
-          "Rideshare-ready rental vehicles with flexible weekly plans and maintenance coverage.",
-        href: "/divisions/transportation/uber-and-lift-rental-cars",
-      },
+      // {
+      //   label: "b",
+      //   title: "Uber and Lift Rental Cars",
+      //   description:
+      //     "Rideshare-ready rental vehicles with flexible weekly plans and maintenance coverage.",
+      //   href: "/divisions/transportation/uber-and-lift-rental-cars",
+      // },
     ],
   },
   {
     id: "construction",
     number: "02",
-    title: "Domestic , Residentional & Commercial Construction",
+    title: "Residentional & Commercial Construction",
     subtitle: "4 Specialized Engineering & Contracting Practices",
     summary:
       "End-to-end residential and commercial construction delivery—from quantity takeoff and CAD drafting to on-site project management.",
@@ -130,20 +130,34 @@ const DivisionsSection: React.FC = () => {
   return (
     <section
       id="divisions"
-      className="w-full bg-white border-t border-gray-200/70 py-16 lg:py-24"
+      className="relative w-full overflow-hidden border-t border-gray-200/70 py-16 lg:py-24"
     >
-      <div className="max-w-5xl mx-auto px-6 sm:px-8">
+      {/* Blurred Background Image Layer */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0"
+      >
+        <img
+          src="/divisions-bg.jpg"
+          alt=""
+          className="h-full w-full object-cover scale-105 blur-[5px] opacity-90"
+        />
+        <div className="absolute inset-0 bg-white/75" />
+      </div>
+
+      {/* Foreground Content */}
+      <div className="relative z-10 max-w-5xl mx-auto px-6 sm:px-8">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-gray-100">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-gray-200/80">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#1D63DC] mb-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#063e63] mb-2">
               DIVISIONS &amp; CAPABILITIES
             </p>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0F172A] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#dd1c3f] tracking-tight">
               Six specialized divisions
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-gray-500 font-medium">
+          <p className="text-xs sm:text-sm text-gray-600 font-medium">
             Click any division button to open its page
           </p>
         </div>
@@ -159,17 +173,17 @@ const DivisionsSection: React.FC = () => {
             return (
               <div
                 key={service.id}
-                className={`rounded-xl border transition-all duration-300 overflow-hidden ${
+                className={`rounded-xl border transition-all duration-300 overflow-hidden backdrop-blur-xs ${
                   isOpen
-                    ? "border-[#1D63DC] bg-white shadow-md shadow-blue-900/5"
-                    : "border-gray-200/90 bg-[#F8FAFC]/60 hover:bg-white hover:border-gray-300"
+                    ? "border-[#1D63DC] bg-white/95 shadow-md shadow-blue-900/5"
+                    : "border-gray-200/90 bg-white/85 hover:bg-white/95 hover:border-gray-300"
                 }`}
               >
                 {/* Top Row */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-5">
                   {/* Left: Number + Title */}
                   <div className="flex items-center gap-4">
-                    <span className="w-9 h-9 rounded-lg bg-white border border-gray-200 text-gray-700 text-xs font-bold flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 rounded-lg bg-white border border-gray-200 text-[#dd1c3f] text-xs font-bold flex items-center justify-center shrink-0">
                       {service.number}
                     </span>
 
@@ -191,7 +205,7 @@ const DivisionsSection: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => toggleSubItems(service.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D63DC] bg-blue-50 hover:bg-blue-100 border border-blue-100 px-3 py-2 rounded-lg transition cursor-pointer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#dd1c3f] bg-blue-50 hover:bg-blue-100 border border-blue-100 px-3 py-2 rounded-lg transition cursor-pointer"
                       >
                         <span>{service.subItems!.length} Sub-services</span>
                         <svg
@@ -215,7 +229,7 @@ const DivisionsSection: React.FC = () => {
                     {/* Apna Dedicated Route Button */}
                     <Link
                       href={service.href}
-                      className="inline-flex items-center gap-1.5 bg-[#1D63DC] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow-2xs transition"
+                      className="inline-flex items-center gap-1.5 bg-[#063e63] hover:bg-[#b03923] text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg shadow-2xs transition"
                     >
                       <span>Open Page</span>
                       <span>→</span>
@@ -246,7 +260,7 @@ const DivisionsSection: React.FC = () => {
                             >
                               <div>
                                 <div className="flex items-center gap-2.5 mb-1.5">
-                                  <span className="w-6 h-6 rounded-md bg-blue-100 text-[#1D63DC] text-xs font-bold flex items-center justify-center uppercase shrink-0">
+                                  <span className="w-6 h-6 rounded-md bg-blue-100 text-[#dd1c3f] text-xs font-bold flex items-center justify-center uppercase shrink-0">
                                     {sub.label}
                                   </span>
                                   <h4 className="text-sm font-bold text-[#0F172A]">
@@ -262,7 +276,7 @@ const DivisionsSection: React.FC = () => {
                               <div className="pl-8.5">
                                 <Link
                                   href={sub.href}
-                                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D63DC] hover:text-blue-800 bg-white border border-gray-200 hover:border-[#1D63DC] px-3 py-1.5 rounded-md transition"
+                                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#dd1c3f] hover:text-blue-800 bg-white border border-gray-200 hover:border-[#1D63DC] px-3 py-1.5 rounded-md transition"
                                 >
                                   <span>View {sub.title}</span>
                                   <span>→</span>

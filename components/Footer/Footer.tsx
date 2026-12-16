@@ -58,11 +58,15 @@ export default function Footer() {
           {/* Brand & SoftwayHub Execution Note */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <span className="w-9 h-9 rounded-lg bg-[#1D63DC] text-white text-sm font-extrabold flex items-center justify-center shrink-0">
-                M
-              </span>
+              <img
+                    src="/logo.webp"
+                    width={90}
+                    height={90}
+                    alt="Meridian Group"
+                    className="h-auto w-20 object-contain"
+                  />
               <div>
-                <span className="text-white font-extrabold text-base tracking-tight block leading-none">
+                <span className="text-[#dd1c3f] font-extrabold text-base tracking-tight block leading-none">
                   Meraki Intl corp
                 </span>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
@@ -137,7 +141,7 @@ export default function Footer() {
             <div className="flex flex-wrap gap-2.5 pt-2">
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 bg-[#1D63DC] hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition"
+                className="inline-flex items-center gap-1.5 bg-[#dd1c3f] hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition"
               >
                 <span>All Services Directory</span>
                 <span>→</span>

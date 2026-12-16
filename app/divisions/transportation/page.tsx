@@ -14,7 +14,7 @@ export default function TransportationPage() {
             Transportation
           </h1>
           <p className="text-sm sm:text-base text-gray-600 mb-6">
-            24/7 Truck Dispatching, Uber and Lift Rental Cars.
+            24/7 Truck Dispatching.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -26,13 +26,13 @@ export default function TransportationPage() {
               <h2 className="text-base font-bold mt-1">24/7 Truck Dispatching</h2>
             </Link>
 
-            <Link
+            {/* <Link
               href="/divisions/transportation/uber-and-lift-rental-cars"
               className="p-4 rounded-xl bg-[#F8FAFC] border border-gray-200 hover:border-[#1D63DC] transition"
             >
               <span className="text-xs font-bold text-[#1D63DC]">b.</span>
               <h2 className="text-base font-bold mt-1">Uber and Lift Rental Cars</h2>
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>
