@@ -23,15 +23,16 @@ const Nav: React.FC = () => {
         <Link
           href="/"
           onClick={closeSidebar}
-          className="flex items-center gap-3 cursor-pointer"
+          className="flex flex-col inline-flex items-center  gap-3 cursor-pointer"
         >
           <img
             src="/logo.webp"
-            width={100}
-            height={100}
+            width={80}
+            height={80}
             alt="Meridian Group"
-            className="h-auto w-24 object-contain"
+            className=" object-contain"
           />
+          <p><span className="text-[#dd1c3f]">MERAKI</span> <span className="text-[#063e63]">INTL</span> <span className="text-[#dd1c3f]">CORP</span></p>
         </Link>
 
         {/* Center: Desktop Navigation Links */}

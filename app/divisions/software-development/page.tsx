@@ -1,7 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 const CAPABILITIES = [
   {
@@ -190,18 +192,87 @@ const TECH_ECOSYSTEM = [
   },
 ];
 
+const SERVICE_OPTIONS = [
+  ...CAPABILITIES.map((c) => c.title),
+  "AI & Chatbot Integration",
+  "Other / Multiple Services",
+];
+
+const INITIAL_FORM_STATE = {
+  name: "",
+  company: "",
+  phone: "",
+  email: "",
+  service: "Web Development",
+  timeline: "",
+  details: "",
+};
+
 export default function TechAndDigitalDivisionPage() {
+  const [formState, setFormState] = useState(INITIAL_FORM_STATE);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (!accessKey) {
+      setErrorMessage(
+        "Form configuration is missing (NEXT_PUBLIC_WEB3FORMS_KEY)."
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject:
+            "New Software & Digital Project Inquiry - Meraki Intl Corp (SoftwayHub)",
+          from_name: formState.name,
+          replyto: formState.email,
+          ...formState,
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to submit project inquiry.");
+      }
+
+      setSubmitted(true);
+      setFormState(INITIAL_FORM_STATE);
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong while sending your request. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-[#0F172A] font-sans">
-      {/* Breadcrumb & Division Partner Bar (Meridian Group Nav ke neeche) */}
+      {/* Breadcrumb & Division Partner Bar */}
       <div className="bg-white border-b border-gray-200/80">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-xs sm:text-sm text-gray-500">
-            <Link href="/" className="hover:text-[#1D63DC] font-medium">
+            <Link href="/" className="hover:text-[#063e63] font-medium">
               Home
             </Link>
             <span>/</span>
-            <Link href="/services" className="hover:text-[#1D63DC] font-medium">
+            <Link href="/services" className="hover:text-[#063e63] font-medium">
               Services
             </Link>
             <span>/</span>
@@ -210,10 +281,19 @@ export default function TechAndDigitalDivisionPage() {
             </span>
           </div>
 
-          <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 px-3 py-1 rounded-full">
-            <span className="w-2 h-2 rounded-full bg-[#1D63DC]" />
-            <span className="text-[11px] font-bold text-[#1D63DC]">
-              Delivered by <a target="_blank" rel="noopener noreferrer" href={"https://softwayhub.com"}>SoftwayHub</a> (Pakistan Engineering Division)
+          <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 px-3 py-1 rounded-full">
+            <span className="w-2 h-2 rounded-full bg-[#063e63]" />
+            <span className="text-[11px] font-bold text-[#063e63]">
+              Delivered by{" "}
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://softwayhub.com"
+                className="hover:underline"
+              >
+                SoftwayHub
+              </a>{" "}
+              (Pakistan Engineering Division)
             </span>
           </div>
         </div>
@@ -223,8 +303,18 @@ export default function TechAndDigitalDivisionPage() {
       <section className="max-w-7xl mx-auto px-6 sm:px-8 py-14 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-3.5 py-1.5 text-xs font-bold text-[#1D63DC] mb-6 shadow-2xs">
-              <span>TECH &amp; DIGITAL DIVISION · POWERED BY <a href="https://softwayhub.com" >Softwayhub</a></span>
+            <div className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-full px-3.5 py-1.5 text-xs font-bold text-[#dd1c3f] mb-6 shadow-2xs">
+              <span>
+                TECH &amp; DIGITAL DIVISION · POWERED BY{" "}
+                <a
+                  href="https://softwayhub.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  SoftwayHub
+                </a>
+              </span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight leading-[1.12] mb-6">
@@ -241,37 +331,37 @@ export default function TechAndDigitalDivisionPage() {
 
             <div className="flex flex-wrap items-center gap-4 mb-10">
               <a
+                href="#start-project"
+                className="inline-flex items-center gap-2 bg-[#063e63] hover:bg-[#dd1c3f] text-white text-sm font-semibold px-6 py-3.5 rounded-lg shadow-sm transition"
+              >
+                <span>Start a Project</span>
+                <span>→</span>
+              </a>
+              <a
                 href="#capabilities"
-                className="inline-flex items-center gap-2 bg-[#0F172A] hover:bg-blue-700 text-white text-sm font-semibold px-6 py-3.5 rounded-lg shadow-sm transition"
+                className="inline-flex items-center gap-2 bg-white hover:bg-gray-50 text-[#0F172A] text-sm font-semibold px-6 py-3.5 rounded-lg border border-gray-200 transition"
               >
                 <span>Explore Everything We Offer</span>
                 <span>↓</span>
-              </a>
-              <a
-                href="https://softwayhub.com"
-                className="inline-flex items-center gap-2 bg-[#1D63DC] hover:bg-gray-50 text-white hover:text-black text-sm font-semibold px-6 py-3.5 rounded-lg border border-gray-200 transition"
-              >
-                <span >Visit our sit</span>
-                <span>→</span>
               </a>
             </div>
 
             {/* 3 Pillars */}
             <div className="grid grid-cols-3 gap-4 pt-4 border-t border-gray-200/80 max-w-lg">
               <div>
-                <span className="text-[11px] font-bold text-[#1D63DC] block">
+                <span className="text-[11px] font-bold text-[#063e63] block">
                   01 / BUILD
                 </span>
                 <span className="text-sm font-bold">Digital Products</span>
               </div>
               <div>
-                <span className="text-[11px] font-bold text-[#1D63DC] block">
+                <span className="text-[11px] font-bold text-[#063e63] block">
                   02 / CONNECT
                 </span>
                 <span className="text-sm font-bold">Modern Systems</span>
               </div>
               <div>
-                <span className="text-[11px] font-bold text-[#1D63DC] block">
+                <span className="text-[11px] font-bold text-[#063e63] block">
                   03 / SHIP
                 </span>
                 <span className="text-sm font-bold">Real Solutions</span>
@@ -284,7 +374,7 @@ export default function TechAndDigitalDivisionPage() {
             <div className="bg-white rounded-2xl p-6 sm:p-7 shadow-lg shadow-gray-200/60 border border-gray-200/90">
               <div className="flex items-center justify-between pb-4 border-b border-gray-100">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#1D63DC] block">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#dd1c3f] block">
                     EXECUTION PARTNER
                   </span>
                   <h2 className="text-xl font-extrabold text-[#0F172A]">
@@ -335,7 +425,7 @@ export default function TechAndDigitalDivisionPage() {
                   <span className="text-gray-500 font-medium">
                     Delivery Pipeline
                   </span>
-                  <span className="font-bold text-[#1D63DC]">
+                  <span className="font-bold text-[#063e63]">
                     Discover → Build → Scale
                   </span>
                 </div>
@@ -352,7 +442,7 @@ export default function TechAndDigitalDivisionPage() {
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1D63DC] mb-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#dd1c3f] mb-2">
               WHAT WE BUILD · SOFTWAYHUB CAPABILITIES
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
@@ -369,11 +459,11 @@ export default function TechAndDigitalDivisionPage() {
             {CAPABILITIES.map((item) => (
               <div
                 key={item.code}
-                className="bg-[#F8FAFC] border border-gray-200 hover:border-[#1D63DC] rounded-2xl p-6 flex flex-col justify-between transition"
+                className="bg-[#F8FAFC] border border-gray-200 hover:border-[#063e63] rounded-2xl p-6 flex flex-col justify-between transition"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-xs font-extrabold text-[#1D63DC] bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-md">
+                    <span className="text-xs font-extrabold text-[#063e63] bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
                       {item.code}
                     </span>
                     <span className="text-[10px] font-bold tracking-wider text-gray-400 text-right">
@@ -411,7 +501,7 @@ export default function TechAndDigitalDivisionPage() {
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="max-w-2xl mb-12">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1D63DC] mb-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#dd1c3f] mb-2">
               INDUSTRY SOLUTIONS
             </p>
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
@@ -430,7 +520,7 @@ export default function TechAndDigitalDivisionPage() {
                 className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-2xs"
               >
                 <div>
-                  <div className="flex items-center justify-between text-xs font-bold text-[#1D63DC] mb-3">
+                  <div className="flex items-center justify-between text-xs font-bold text-[#063e63] mb-3">
                     <span>SOLUTION / {sol.code}</span>
                     <span className="text-[11px] text-gray-400">
                       {sol.category}
@@ -525,7 +615,7 @@ export default function TechAndDigitalDivisionPage() {
       <section className="border-t border-gray-200/80 py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="max-w-2xl mb-10">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1D63DC] mb-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#dd1c3f] mb-2">
               DELIVERY PROCESS
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
@@ -539,7 +629,7 @@ export default function TechAndDigitalDivisionPage() {
                 key={p.step}
                 className="bg-white border border-gray-200 rounded-xl p-5 shadow-2xs"
               >
-                <span className="w-8 h-8 rounded-lg bg-blue-50 text-[#1D63DC] text-xs font-extrabold flex items-center justify-center mb-3">
+                <span className="w-8 h-8 rounded-lg bg-slate-100 text-[#063e63] text-xs font-extrabold flex items-center justify-center mb-3">
                   {p.step}
                 </span>
                 <h3 className="text-base font-bold mb-1.5">{p.title}</h3>
@@ -552,7 +642,7 @@ export default function TechAndDigitalDivisionPage() {
 
           {/* Technology Ecosystem */}
           <div className="max-w-2xl mb-10">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1D63DC] mb-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#dd1c3f] mb-2">
               TECHNOLOGY ECOSYSTEM
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
@@ -566,7 +656,7 @@ export default function TechAndDigitalDivisionPage() {
                 key={group.code}
                 className="bg-white border border-gray-200 rounded-2xl p-6 shadow-2xs"
               >
-                <span className="text-xs font-bold text-[#1D63DC] block mb-2">
+                <span className="text-xs font-bold text-[#063e63] block mb-2">
                   {group.code} / {group.category}
                 </span>
                 <h3 className="text-lg font-bold mb-2">{group.title}</h3>
@@ -585,6 +675,147 @@ export default function TechAndDigitalDivisionPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 05: Project Inquiry Form */}
+      <section
+        id="start-project"
+        className="bg-white border-t border-gray-200/80 py-16 lg:py-24"
+      >
+        <div className="max-w-4xl mx-auto px-6 sm:px-8">
+          <div className="bg-[#F8FAFC] border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-2xs">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#dd1c3f] mb-2">
+              START A PROJECT · SOFTWAYHUB
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+              Request a Software or Digital Consultation
+            </h2>
+            <p className="text-xs sm:text-sm text-gray-600 mb-6">
+              Tell us what you want to build—website, custom software,
+              eCommerce, or AI automation—and our engineering team will follow
+              up.
+            </p>
+
+            {submitted ? (
+              <div className="bg-white border border-[#063e63]/25 text-[#0F172A] rounded-xl p-5 text-sm space-y-3">
+                <p className="font-semibold">
+                  Your project inquiry has been sent. Our SoftwayHub engineering
+                  team will review your requirements and follow up shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setSubmitted(false)}
+                  className="text-xs font-semibold text-[#063e63] hover:underline cursor-pointer"
+                >
+                  Submit another inquiry
+                </button>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleSubmit}
+                className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+              >
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  placeholder="Your Name"
+                  value={formState.name}
+                  onChange={(e) =>
+                    setFormState({ ...formState, name: e.target.value })
+                  }
+                  className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm"
+                />
+                <input
+                  type="text"
+                  name="company"
+                  placeholder="Company / Organization (optional)"
+                  value={formState.company}
+                  onChange={(e) =>
+                    setFormState({ ...formState, company: e.target.value })
+                  }
+                  className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm"
+                />
+                <input
+                  type="tel"
+                  name="phone"
+                  required
+                  placeholder="Phone / WhatsApp Number"
+                  value={formState.phone}
+                  onChange={(e) =>
+                    setFormState({ ...formState, phone: e.target.value })
+                  }
+                  className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm"
+                />
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  placeholder="Email Address"
+                  value={formState.email}
+                  onChange={(e) =>
+                    setFormState({ ...formState, email: e.target.value })
+                  }
+                  className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm"
+                />
+                <select
+                  name="service"
+                  value={formState.service}
+                  onChange={(e) =>
+                    setFormState({ ...formState, service: e.target.value })
+                  }
+                  className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm"
+                >
+                  {SERVICE_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                <input
+                  type="text"
+                  name="timeline"
+                  placeholder="Target Timeline (e.g., 4–6 weeks)"
+                  value={formState.timeline}
+                  onChange={(e) =>
+                    setFormState({ ...formState, timeline: e.target.value })
+                  }
+                  className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm"
+                />
+                <textarea
+                  name="details"
+                  rows={4}
+                  required
+                  placeholder="Tell us about your project goals, features, or integrations needed"
+                  value={formState.details}
+                  onChange={(e) =>
+                    setFormState({ ...formState, details: e.target.value })
+                  }
+                  className="bg-white border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm sm:col-span-2"
+                />
+
+                {errorMessage && (
+                  <div className="sm:col-span-2 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm text-[#dd1c3f] font-medium">
+                    {errorMessage}
+                  </div>
+                )}
+
+                <div className="sm:col-span-2">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="inline-flex items-center gap-2 bg-[#063e63] hover:bg-[#dd1c3f] disabled:opacity-60 text-white text-sm font-semibold px-6 py-3 rounded-lg transition cursor-pointer"
+                  >
+                    <span>
+                      {submitting ? "Sending..." : "Send Project Inquiry"}
+                    </span>
+                    <span>→</span>
+                  </button>
+                </div>
+              </form>
+            )}
           </div>
         </div>
       </section>

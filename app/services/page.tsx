@@ -17,22 +17,22 @@ const MAIN_SERVICE_CARDS: SquareRouteCard[] = [
   {
     code: "01",
     category: "Division",
-    title: "Transportation",
-    description: "24/7 Truck Dispatching",
-    href: "/divisions/transportation",
+    title: "Transportation ( 24/7 Truck Dispatching )",
+    description: " ",
+    href: "/divisions/transportation/24-7-truck-dispatching",
     imageSrc: "/services/transportation.webp",
     imageAlt: "Transportation and freight dispatch operations",
   },
   {
     code: "02",
     category: "Division",
-    title: "Residentional & Commercial Construction",
+    title: "Residential & Commercial Construction",
     description:
       "Estimating, Construction, Construction Management Services & Auto Cad Services.",
     href: "/divisions/domestic-and-commercial-construction",
     imageSrc: "/services/construction.webp",
     imageAlt: "Residential and commercial construction site",
-    subBadge: "4 Sub-Services",
+    subBadge: "6 Sub-Services",
   },
   {
     code: "03",
@@ -77,14 +77,14 @@ const MAIN_SERVICE_CARDS: SquareRouteCard[] = [
 ];
 
 const SUB_SERVICE_CARDS: SquareRouteCard[] = [
-  {
-    code: "01.a",
-    category: "Transportation",
-    title: "24/7 Truck Dispatching",
-    description:
-      "Continuous freight load sourcing, route planning, and live carrier dispatch.",
-    href: "/divisions/transportation/24-7-truck-dispatching",
-  },
+  // {
+  //   code: "01.a",
+  //   category: "Transportation",
+  //   title: "24/7 Truck Dispatching",
+  //   description:
+  //     "Continuous freight load sourcing, route planning, and live carrier dispatch.",
+  //   href: "/divisions/transportation/24-7-truck-dispatching",
+  // },
   // {
   //   code: "01.b",
   //   category: "Transportation",
@@ -125,6 +125,22 @@ const SUB_SERVICE_CARDS: SquareRouteCard[] = [
       "2D/3D CAD drafting, permit drawings, and verified as-built documentation.",
     href: "/divisions/domestic-and-commercial-construction/auto-cad-services",
   },
+  {
+    code: "02.e",
+    category: "Construction",
+    title: "NYC DOB Construction Superintendent Services",
+    description:
+      "On-site construction supervision for eligible New York City projects, provided by a NYC DOB-registered Construction Superintendent.",
+    href: "/divisions/domestic-and-commercial-construction/nyc-dob-construction-superintendent",
+  },
+  {
+    code: "02.f",
+    category: "Construction",
+    title: "NYC SCA Paperwork Support",
+    description:
+      "Bid packages, RFIs, submittals, change orders, payment paperwork, and closeout packages for contractors working on NYC school construction projects.",
+    href: "/divisions/domestic-and-commercial-construction/nyc-sca-documentation",
+  },
 ];
 
 export default function ServicesPage() {
@@ -138,7 +154,7 @@ export default function ServicesPage() {
               ALL SERVICES DIRECTORY
             </p>
             <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-              Explore Divisions &amp; Services
+              Explore  Services
             </h1>
           </div>
           <Link
@@ -150,7 +166,7 @@ export default function ServicesPage() {
         </div>
 
         {/* Section 1: 6 Main Divisions (Square Cards with WebP Images) */}
-        <RevealOnScroll>
+       
           <div className="mb-16">
             <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-5">
               Main Divisions (01 – 06)
@@ -203,7 +219,6 @@ export default function ServicesPage() {
               ))}
             </div>
           </div>
-        </RevealOnScroll>
 
         
       </div>

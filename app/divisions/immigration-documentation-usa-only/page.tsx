@@ -146,7 +146,7 @@ export default function ImmigrationDocumentationUsaPage() {
           </Link>
           <span>/</span>
           <Link href="/services" className="hover:text-[#1D63DC] font-medium">
-            Divisions
+            Services
           </Link>
           <span>/</span>
           <span className="font-semibold text-[#0F172A]">

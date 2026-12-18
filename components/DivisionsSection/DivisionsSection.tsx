@@ -25,32 +25,17 @@ const DIVISIONS: DivisionCardItem[] = [
   {
     id: "transportation",
     number: "01",
-    title: "Transportation",
-    subtitle: "24/7 Truck Dispatching, Uber and Lift Rental Cars",
+    title: "Transportation ( 24/7 Truck Dispatching )",
+    // subtitle: "24/7 Truck Dispatching",
     summary:
       "Round-the-clock fleet dispatch and commercial/personal vehicle rental operations managed under strict SLA timelines.",
-    href: "/divisions/transportation",
-    subItems: [
-      {
-        label: "a",
-        title: "24/7 Truck Dispatching",
-        description:
-          "Continuous load matching, route optimization, carrier compliance, and live freight tracking.",
-        href: "/divisions/transportation/24-7-truck-dispatching",
-      },
-      // {
-      //   label: "b",
-      //   title: "Uber and Lift Rental Cars",
-      //   description:
-      //     "Rideshare-ready rental vehicles with flexible weekly plans and maintenance coverage.",
-      //   href: "/divisions/transportation/uber-and-lift-rental-cars",
-      // },
-    ],
+    href: "/divisions/transportation/24-7-truck-dispatching",
+   
   },
   {
     id: "construction",
     number: "02",
-    title: "Residentional & Commercial Construction",
+    title: "Residential  & Commercial Construction",
     subtitle: "4 Specialized Engineering & Contracting Practices",
     summary:
       "End-to-end residential and commercial construction delivery—from quantity takeoff and CAD drafting to on-site project management.",
@@ -83,6 +68,19 @@ const DIVISIONS: DivisionCardItem[] = [
         description:
           "Architectural & MEP 2D/3D CAD drafting, permit drawings, and as-built documentation.",
         href: "/divisions/domestic-and-commercial-construction/auto-cad-services",
+      },{
+        label: "e",
+        title: "NYC DOB Construction Superintendent Services",
+        description:
+          "On-site construction supervision for eligible New York City projects, provided by a NYC DOB-registered Construction Superintendent.",
+        href: "/divisions/domestic-and-commercial-construction/nyc-dob-construction-superintendent",
+      },
+      {
+        label: "f",
+        title: "NYC SCA Paperwork Support",
+        description:
+          "Bid packages, RFIs, submittals, change orders, payment paperwork, and closeout packages for contractors working on NYC school construction projects.",
+        href: "/divisions/domestic-and-commercial-construction/nyc-sca-documentation",
       },
     ],
   },
@@ -151,14 +149,14 @@ const DivisionsSection: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-gray-200/80">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-wider text-[#063e63] mb-2">
-              DIVISIONS &amp; CAPABILITIES
+              SERVICES &amp; CAPABILITIES
             </p>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-[#dd1c3f] tracking-tight">
-              Six specialized divisions
+               Specialized services
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-gray-600 font-medium">
-            Click any division button to open its page
+            Click any services button to open its page
           </p>
         </div>
 
@@ -183,9 +181,9 @@ const DivisionsSection: React.FC = () => {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-6 py-5">
                   {/* Left: Number + Title */}
                   <div className="flex items-center gap-4">
-                    <span className="w-9 h-9 rounded-lg bg-white border border-gray-200 text-[#dd1c3f] text-xs font-bold flex items-center justify-center shrink-0">
+                    {/* <span className="w-9 h-9 rounded-lg bg-white border border-gray-200 text-[#dd1c3f] text-xs font-bold flex items-center justify-center shrink-0">
                       {service.number}
-                    </span>
+                    </span> */}
 
                     <div>
                       <h3 className="text-base sm:text-lg font-bold text-[#0F172A]">
@@ -207,7 +205,7 @@ const DivisionsSection: React.FC = () => {
                         onClick={() => toggleSubItems(service.id)}
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#dd1c3f] bg-blue-50 hover:bg-blue-100 border border-blue-100 px-3 py-2 rounded-lg transition cursor-pointer"
                       >
-                        <span>{service.subItems!.length} Sub-services</span>
+                        <span> Sub-services</span>
                         <svg
                           className={`w-3.5 h-3.5 transition-transform duration-300 ${
                             isOpen ? "rotate-180" : ""

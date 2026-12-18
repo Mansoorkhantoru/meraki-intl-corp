@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import DivisionsSection from "@/components/DivisionsSection/DivisionsSection";
 import RevealOnScroll from "@/components/RevealOnScroll";
-
+import AboutSection from "./about/page";
+import ContactUsPage from "./contact/page";
 const FILTERS = [
   "Transportation",
   "Domestic and Commercial Construction",
@@ -28,24 +29,22 @@ export default function Home() {
           <div className="lg:col-span-7 flex flex-col items-start">
             {/* Top Pill Badge */}
             <div className="inline-flex items-center gap-2 bg-white border border-gray-200/80 rounded-full px-3.5 py-1.5 shadow-2xs mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#dd1c3f]" />
+              <span className="w-2 h-2 rounded-full bg-[#063e63]" />
               <span className="text-xs font-semibold text-gray-700 tracking-tight">
-                6 Divisions · 9 Specialized B2B Practices
+                <h1 className="text-[#dd1c3f]">MERAKI INTERNATIONAL CORP.</h1>
               </span>
             </div>
 
             {/* Main Heading */}
+           
             <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#0F172A] tracking-tight leading-[1.12] mb-6">
-              Six specialized divisions. <br className="hidden sm:block" />
-              One accountable partner.
+               Multiple disciplines.   <br className="hidden sm:block" />
+              One standard of excellence.
             </h1>
 
             {/* Subtitle / Description */}
             <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mb-8">
-              Meraki Group unites enterprise software engineering, commercial
-              construction, and corporate immigration compliance under a single
-              governance standard. Select your division below to connect directly
-              with a practice lead.
+            From residential and commercial construction to innovative software solutions, transportation, truck dispatching, and corporate immigration support — Meraki delivers integrated professional services built on expertise, integrity, and accountability.
             </p>
 
             {/* Primary & Secondary Action Buttons */}
@@ -54,7 +53,7 @@ export default function Home() {
                 href="#divisions"
                 className="inline-flex items-center gap-2 bg-[#dd1c3f] hover:bg-gray-50 hover:text-black text-white font-semibold text-sm px-6 py-3.5 rounded-lg border border-gray-200 shadow-2xs transition cursor-pointer"
               >
-                <span>Explore Divisions</span>
+                <span>Explore Services</span>
                 <span className="text-gray-500">↓</span>
               </a>
 
@@ -107,6 +106,12 @@ export default function Home() {
         <div id="divisions" className="scroll-mt-24">
           <DivisionsSection  />
         </div>
+      </RevealOnScroll>
+      <RevealOnScroll>
+        <AboutSection />
+      </RevealOnScroll>
+      <RevealOnScroll>
+          <ContactUsPage />
       </RevealOnScroll>
     </div>
   );

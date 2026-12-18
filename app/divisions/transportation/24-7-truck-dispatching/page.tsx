@@ -3,6 +3,8 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
 const DISPATCH_SERVICES = [
   {
     title: "Load Search & Booking",
@@ -103,30 +105,76 @@ const PRICING_TIERS = [
   },
 ];
 
+const INITIAL_FORM_STATE = {
+  name: "",
+  company: "",
+  phone: "",
+  email: "",
+  mcOrDot: "",
+  equipment: "Dry Van",
+  truckCount: "1",
+  homeBase: "",
+  preferredLanes: "",
+  availableDate: "",
+};
+
 export default function TruckDispatchingPage() {
   const [selectedEquipment, setSelectedEquipment] = useState<string>("All");
-  const [formState, setFormState] = useState({
-    name: "",
-    company: "",
-    phone: "",
-    email: "",
-    mcOrDot: "",
-    equipment: "Dry Van",
-    truckCount: "1",
-    homeBase: "",
-    preferredLanes: "",
-    availableDate: "",
-  });
+  const [formState, setFormState] = useState(INITIAL_FORM_STATE);
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const filteredEquipment = useMemo(() => {
     if (selectedEquipment === "All") return EQUIPMENT_OPTIONS;
     return EQUIPMENT_OPTIONS.filter((eq) => eq === selectedEquipment);
   }, [selectedEquipment]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMessage(null);
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (!accessKey) {
+      setErrorMessage(
+        "Form configuration is missing (NEXT_PUBLIC_WEB3FORMS_KEY)."
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: "New 24/7 Truck Dispatch Request - Meraki Intl Corp",
+          from_name: formState.name,
+          replyto: formState.email,
+          ...formState,
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Failed to submit dispatch request.");
+      }
+
+      setSubmitted(true);
+      setFormState(INITIAL_FORM_STATE);
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong while sending your request. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -134,15 +182,8 @@ export default function TruckDispatchingPage() {
       <div className="max-w-6xl mx-auto">
         {/* Breadcrumb */}
         <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-500 mb-6">
-          <Link href="/" className="hover:text-[#1D63DC] font-medium">
-            Home
-          </Link>
-          <span>/</span>
-          <Link
-            href="/divisions/transportation"
-            className="hover:text-[#1D63DC] font-medium"
-          >
-            Transportation
+          <Link href="/services" className="hover:text-[#063e63] font-medium">
+            Services
           </Link>
           <span>/</span>
           <span className="font-semibold text-[#0F172A]">
@@ -152,7 +193,7 @@ export default function TruckDispatchingPage() {
 
         {/* Hero Card */}
         <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-2xs mb-12">
-          <p className="text-xs font-bold uppercase tracking-wider text-[#1D63DC] mb-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#dd1c3f] mb-2">
             TRANSPORTATION DIVISION · 24/7 TRUCK DISPATCHING
           </p>
           <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-extrabold tracking-tight leading-tight mb-4">
@@ -167,7 +208,7 @@ export default function TruckDispatchingPage() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href="#request-dispatch"
-              className="inline-flex items-center gap-2 bg-[#1D63DC] hover:bg-blue-700 text-white text-sm font-semibold px-6 py-3 rounded-lg transition"
+              className="inline-flex items-center gap-2 bg-[#063e63] hover:bg-[#dd1c3f] text-white text-sm font-semibold px-6 py-3 rounded-lg transition"
             >
               <span>Request Dispatch Services</span>
               <span>→</span>
@@ -214,7 +255,7 @@ export default function TruckDispatchingPage() {
                 key={item.step}
                 className="bg-white border border-gray-200 rounded-xl p-6 shadow-2xs"
               >
-                <span className="inline-block text-xs font-extrabold text-[#1D63DC] bg-blue-50 px-2.5 py-1 rounded-md mb-3">
+                <span className="inline-block text-xs font-extrabold text-[#063e63] bg-slate-100 px-2.5 py-1 rounded-md mb-3">
                   STEP {item.step}
                 </span>
                 <h3 className="text-base font-bold text-[#0F172A] mb-2">
@@ -248,7 +289,7 @@ export default function TruckDispatchingPage() {
                   onClick={() => setSelectedEquipment(eq)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                     selectedEquipment === eq
-                      ? "bg-[#1D63DC] text-white border-[#1D63DC]"
+                      ? "bg-[#063e63] text-white border-[#063e63]"
                       : "bg-[#F8FAFC] text-gray-700 border-gray-200 hover:border-gray-300"
                   }`}
                 >
@@ -282,7 +323,7 @@ export default function TruckDispatchingPage() {
                 className="bg-white border border-gray-200 rounded-2xl p-6 flex flex-col justify-between shadow-2xs"
               >
                 <div>
-                  <span className="text-xs font-bold text-[#1D63DC] block mb-1">
+                  <span className="text-xs font-bold text-[#dd1c3f] block mb-1">
                     {tier.model}
                   </span>
                   <h3 className="text-lg font-bold text-[#0F172A] mb-2">
@@ -294,7 +335,7 @@ export default function TruckDispatchingPage() {
                   <ul className="space-y-2 text-xs text-gray-700 mb-6">
                     {tier.highlights.map((pt) => (
                       <li key={pt} className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#1D63DC]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#063e63]" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -325,9 +366,18 @@ export default function TruckDispatchingPage() {
           </p>
 
           {submitted ? (
-            <div className="bg-blue-50 border border-blue-200 text-[#0F172A] rounded-xl p-5 text-sm font-medium">
-              Your dispatch request has been recorded. Our team will review your
-              equipment and lane details and follow up shortly.
+            <div className="bg-slate-50 border border-[#063e63]/25 text-[#0F172A] rounded-xl p-5 text-sm space-y-3">
+              <p className="font-semibold">
+                Your dispatch request has been sent. Our team will review your
+                equipment and lane details and follow up shortly.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="text-xs font-semibold text-[#063e63] hover:underline cursor-pointer"
+              >
+                Submit another request
+              </button>
             </div>
           ) : (
             <form
@@ -336,6 +386,7 @@ export default function TruckDispatchingPage() {
             >
               <input
                 type="text"
+                name="name"
                 required
                 placeholder="Your Name"
                 value={formState.name}
@@ -346,6 +397,7 @@ export default function TruckDispatchingPage() {
               />
               <input
                 type="text"
+                name="company"
                 placeholder="Carrier Company"
                 value={formState.company}
                 onChange={(e) =>
@@ -355,6 +407,7 @@ export default function TruckDispatchingPage() {
               />
               <input
                 type="tel"
+                name="phone"
                 required
                 placeholder="Phone Number"
                 value={formState.phone}
@@ -365,6 +418,7 @@ export default function TruckDispatchingPage() {
               />
               <input
                 type="email"
+                name="email"
                 required
                 placeholder="Email Address"
                 value={formState.email}
@@ -375,6 +429,7 @@ export default function TruckDispatchingPage() {
               />
               <input
                 type="text"
+                name="mcOrDot"
                 placeholder="MC or USDOT Number (if applicable)"
                 value={formState.mcOrDot}
                 onChange={(e) =>
@@ -383,6 +438,7 @@ export default function TruckDispatchingPage() {
                 className="border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm"
               />
               <select
+                name="equipment"
                 value={formState.equipment}
                 onChange={(e) =>
                   setFormState({ ...formState, equipment: e.target.value })
@@ -397,6 +453,7 @@ export default function TruckDispatchingPage() {
               </select>
               <input
                 type="text"
+                name="truckCount"
                 placeholder="Number of Trucks"
                 value={formState.truckCount}
                 onChange={(e) =>
@@ -406,6 +463,7 @@ export default function TruckDispatchingPage() {
               />
               <input
                 type="text"
+                name="homeBase"
                 placeholder="Home Base"
                 value={formState.homeBase}
                 onChange={(e) =>
@@ -415,6 +473,7 @@ export default function TruckDispatchingPage() {
               />
               <input
                 type="text"
+                name="preferredLanes"
                 placeholder="Preferred Lanes & Next Available Date"
                 value={formState.preferredLanes}
                 onChange={(e) =>
@@ -423,12 +482,19 @@ export default function TruckDispatchingPage() {
                 className="border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm"
               />
 
+              {errorMessage && (
+                <div className="sm:col-span-2 lg:col-span-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm text-[#dd1c3f] font-medium">
+                  {errorMessage}
+                </div>
+              )}
+
               <div className="sm:col-span-2 lg:col-span-3 pt-2">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 bg-[#1D63DC] hover:bg-blue-700 text-white text-sm font-semibold px-6 py-3 rounded-lg transition cursor-pointer"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 bg-[#063e63] hover:bg-[#dd1c3f] disabled:opacity-60 text-white text-sm font-semibold px-6 py-3 rounded-lg transition cursor-pointer"
                 >
-                  <span>Request a Callback</span>
+                  <span>{submitting ? "Sending..." : "Request a Callback"}</span>
                   <span>→</span>
                 </button>
               </div>
