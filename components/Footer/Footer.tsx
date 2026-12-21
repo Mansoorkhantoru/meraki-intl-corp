@@ -67,7 +67,7 @@ export default function Footer() {
                   />
               <div>
                 <span className="text-[#dd1c3f] font-extrabold text-base tracking-tight block leading-none">
-                  Meraki Intl corp
+                  Meraki Intl Corp
                 </span>
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                   Multi-Division Operations
