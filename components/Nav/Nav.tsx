@@ -32,7 +32,11 @@ const Nav: React.FC = () => {
             alt="Meridian Group"
             className=" object-contain"
           />
-          <p><span className="text-[#dd1c3f]">MERAKI</span> <span className="text-[#063e63]">INTL</span> <span className="text-[#dd1c3f]">CORP</span></p>
+          <p>
+            <span className="text-[#dd1c3f]">MERAKI</span>{" "}
+            <span className="text-[#063e63]">INTL</span>{" "}
+            <span className="text-[#dd1c3f]">CORP</span>
+          </p>
         </Link>
 
         {/* Center: Desktop Navigation Links */}
@@ -41,11 +45,9 @@ const Nav: React.FC = () => {
             <Link
               key={link.href}
               href={link.href}
-              className={
-                idx === 0
-                  ? "text-gray-900 font-semibold hover:text-[#dd1c3f] transition"
-                  : "hover:text-[#dd1c3f] transition"
-              }
+              className={`relative pb-1.5 text-[20px] transition-colors duration-300 hover:text-[#dd1c3f] after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2.5px] after:w-0 after:bg-[#dd1c3f] after:transition-all after:duration-300 hover:after:w-full ${
+                idx === 0 ? "text-gray-900" : "text-gray-700"
+              }`}
             >
               {link.label}
             </Link>
@@ -120,7 +122,7 @@ const Nav: React.FC = () => {
                   className="flex items-center"
                 >
                   <img
-                    src="/logo.webp"
+                    src="/logoo.webp"
                     width={90}
                     height={90}
                     alt="Meridian Group"

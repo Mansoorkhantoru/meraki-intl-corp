@@ -3,6 +3,8 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+
 interface DocumentationCategory {
   id: string;
   filterKey: "family" | "work" | "greencard" | "citizenship";
@@ -111,18 +113,26 @@ const QUALITY_STANDARDS = [
   },
 ];
 
+const INITIAL_FORM_DATA = {
+  fullName: "",
+  phone: "",
+  email: "",
+  currentLocation: "",
+  category: "Family-Based Petitions & Sponsorship",
+  filingLocation: "Inside the USA (USCIS)",
+  notes: "",
+};
+
 export default function ImmigrationDocumentationUsaPage() {
   const [selectedFilter, setSelectedFilter] = useState<string>("all");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    fullName: "",
-    phone: "",
-    email: "",
-    currentLocation: "",
-    category: "Family-Based Petitions & Sponsorship",
-    filingLocation: "Inside the USA (USCIS)",
-    notes: "",
-  });
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [submittedSummary, setSubmittedSummary] = useState<{
+    fullName: string;
+    category: string;
+  } | null>(null);
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
 
   const filteredCategories = useMemo(() => {
     if (selectedFilter === "all") return DOCUMENTATION_CATEGORIES;
@@ -131,9 +141,57 @@ export default function ImmigrationDocumentationUsaPage() {
     );
   }, [selectedFilter]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMessage(null);
+
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    if (!accessKey) {
+      setErrorMessage(
+        "Form configuration is missing (NEXT_PUBLIC_WEB3FORMS_KEY)."
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New USA Immigration Documentation Inquiry (${formData.category}) - Meraki Intl Corp`,
+          from_name: formData.fullName,
+          replyto: formData.email,
+          ...formData,
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Failed to submit documentation inquiry."
+        );
+      }
+
+      setSubmittedSummary({
+        fullName: formData.fullName,
+        category: formData.category,
+      });
+      setSubmitted(true);
+      setFormData(INITIAL_FORM_DATA);
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong while sending your request. Please try again."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -141,11 +199,11 @@ export default function ImmigrationDocumentationUsaPage() {
       <div className="max-w-6xl mx-auto">
         {/* Breadcrumb */}
         <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-500 mb-6">
-          <Link href="/" className="hover:text-[#1D63DC] font-medium">
+          <Link href="/" className="hover:text-[#063e63] font-medium">
             Home
           </Link>
           <span>/</span>
-          <Link href="/services" className="hover:text-[#1D63DC] font-medium">
+          <Link href="/services" className="hover:text-[#063e63] font-medium">
             Services
           </Link>
           <span>/</span>
@@ -156,7 +214,7 @@ export default function ImmigrationDocumentationUsaPage() {
 
         {/* Hero Section */}
         <div className="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-2xs mb-12">
-          <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-100 rounded-full px-3.5 py-1 text-xs font-bold text-[#1D63DC] mb-4">
+          <div className="inline-flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-full px-3.5 py-1 text-xs font-bold text-[#dd1c3f] mb-4">
             <span>DIVISION 06 · UNITED STATES FILINGS ONLY</span>
           </div>
 
@@ -173,7 +231,7 @@ export default function ImmigrationDocumentationUsaPage() {
           <div className="flex flex-wrap items-center gap-3">
             <a
               href="#request-assistance"
-              className="inline-flex items-center gap-2 bg-[#1D63DC] hover:bg-blue-700 text-white text-sm font-semibold px-6 py-3 rounded-lg transition"
+              className="inline-flex items-center gap-2 bg-[#063e63] hover:bg-[#dd1c3f] text-white text-sm font-semibold px-6 py-3 rounded-lg transition"
             >
               <span>Request Documentation Support</span>
               <span>→</span>
@@ -214,7 +272,7 @@ export default function ImmigrationDocumentationUsaPage() {
                   onClick={() => setSelectedFilter(tab.key)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer ${
                     selectedFilter === tab.key
-                      ? "bg-[#1D63DC] text-white border-[#1D63DC]"
+                      ? "bg-[#063e63] text-white border-[#063e63]"
                       : "bg-white text-gray-700 border-gray-200 hover:border-gray-300"
                   }`}
                 >
@@ -232,7 +290,7 @@ export default function ImmigrationDocumentationUsaPage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-xs font-extrabold text-[#1D63DC] bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-md">
+                    <span className="text-xs font-extrabold text-[#063e63] bg-slate-100 border border-slate-200 px-2.5 py-1 rounded-md">
                       {item.code}
                     </span>
                     <span className="text-[11px] font-semibold text-gray-500">
@@ -250,7 +308,7 @@ export default function ImmigrationDocumentationUsaPage() {
                   <ul className="space-y-2 text-xs sm:text-sm text-gray-700 mb-6">
                     {item.deliverables.map((point) => (
                       <li key={point} className="flex items-start gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#1D63DC] mt-1.5 shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#063e63] mt-1.5 shrink-0" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -259,7 +317,11 @@ export default function ImmigrationDocumentationUsaPage() {
 
                 <a
                   href="#request-assistance"
-                  className="inline-flex items-center justify-center bg-[#0F172A] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition"
+                  onClick={() => {
+                    setSubmitted(false);
+                    setFormData((prev) => ({ ...prev, category: item.title }));
+                  }}
+                  className="inline-flex items-center justify-center bg-[#0F172A] hover:bg-[#063e63] text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-lg transition"
                 >
                   Start Documentation Review →
                 </a>
@@ -279,7 +341,7 @@ export default function ImmigrationDocumentationUsaPage() {
                 key={item.step}
                 className="bg-white border border-gray-200 rounded-xl p-6 shadow-2xs"
               >
-                <span className="inline-block text-xs font-extrabold text-[#1D63DC] bg-blue-50 px-2.5 py-1 rounded-md mb-3">
+                <span className="inline-block text-xs font-extrabold text-[#063e63] bg-slate-100 px-2.5 py-1 rounded-md mb-3">
                   STEP {item.step}
                 </span>
                 <h3 className="text-base font-bold text-[#0F172A] mb-2">
@@ -333,10 +395,21 @@ export default function ImmigrationDocumentationUsaPage() {
             coordinator will follow up with a checklist and next steps.
           </p>
 
-          {submitted ? (
-            <div className="bg-blue-50 border border-blue-200 text-[#0F172A] rounded-xl p-5 text-sm font-medium">
-              Thank you! Your U.S. immigration documentation inquiry has been
-              received. Our team will review your details and reach out shortly.
+          {submitted && submittedSummary ? (
+            <div className="bg-slate-50 border border-[#063e63]/25 text-[#0F172A] rounded-xl p-5 text-sm space-y-3">
+              <p className="font-medium">
+                Thank you, <strong>{submittedSummary.fullName}</strong>! Your
+                U.S. immigration documentation inquiry for{" "}
+                <strong>{submittedSummary.category}</strong> has been received.
+                Our team will review your details and reach out shortly.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="text-xs font-semibold text-[#063e63] hover:underline cursor-pointer"
+              >
+                Submit another inquiry
+              </button>
             </div>
           ) : (
             <form
@@ -345,6 +418,7 @@ export default function ImmigrationDocumentationUsaPage() {
             >
               <input
                 type="text"
+                name="fullName"
                 required
                 placeholder="Full Name"
                 value={formData.fullName}
@@ -355,6 +429,7 @@ export default function ImmigrationDocumentationUsaPage() {
               />
               <input
                 type="tel"
+                name="phone"
                 required
                 placeholder="Phone Number"
                 value={formData.phone}
@@ -365,6 +440,7 @@ export default function ImmigrationDocumentationUsaPage() {
               />
               <input
                 type="email"
+                name="email"
                 required
                 placeholder="Email Address"
                 value={formData.email}
@@ -375,6 +451,7 @@ export default function ImmigrationDocumentationUsaPage() {
               />
               <input
                 type="text"
+                name="currentLocation"
                 required
                 placeholder="Current City & State / Country"
                 value={formData.currentLocation}
@@ -384,6 +461,7 @@ export default function ImmigrationDocumentationUsaPage() {
                 className="border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm"
               />
               <select
+                name="category"
                 value={formData.category}
                 onChange={(e) =>
                   setFormData({ ...formData, category: e.target.value })
@@ -397,6 +475,7 @@ export default function ImmigrationDocumentationUsaPage() {
                 ))}
               </select>
               <select
+                name="filingLocation"
                 value={formData.filingLocation}
                 onChange={(e) =>
                   setFormData({ ...formData, filingLocation: e.target.value })
@@ -411,6 +490,7 @@ export default function ImmigrationDocumentationUsaPage() {
                 </option>
               </select>
               <textarea
+                name="notes"
                 rows={3}
                 placeholder="Briefly describe the forms, petition type, or timeline you need assistance with"
                 value={formData.notes}
@@ -419,12 +499,24 @@ export default function ImmigrationDocumentationUsaPage() {
                 }
                 className="border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm sm:col-span-2 lg:col-span-3"
               />
+
+              {errorMessage && (
+                <div className="sm:col-span-2 lg:col-span-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm text-[#dd1c3f] font-medium">
+                  {errorMessage}
+                </div>
+              )}
+
               <div className="sm:col-span-2 lg:col-span-3 pt-1">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 bg-[#1D63DC] hover:bg-blue-700 text-white text-sm font-semibold px-6 py-3 rounded-lg transition cursor-pointer"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 bg-[#063e63] hover:bg-[#dd1c3f] disabled:opacity-60 text-white text-sm font-semibold px-6 py-3 rounded-lg transition cursor-pointer"
                 >
-                  <span>Request Documentation Support</span>
+                  <span>
+                    {submitting
+                      ? "Sending..."
+                      : "Request Documentation Support"}
+                  </span>
                   <span>→</span>
                 </button>
               </div>

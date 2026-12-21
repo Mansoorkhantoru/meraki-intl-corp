@@ -59,7 +59,7 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
               <img
-                    src="/logo.webp"
+                    src="/logoo.webp"
                     width={90}
                     height={90}
                     alt="Meridian Group"

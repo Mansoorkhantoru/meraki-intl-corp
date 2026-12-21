@@ -16,6 +16,11 @@ type Division = (typeof DIVISIONS)[number];
 
 const CONTACT_DETAILS = {
   company: "Meraki Intl Corp",
+  addressDisplay: "28 Maple Pl #501, Manhasset, NY 11030",
+  mapsQueryUrl:
+    "https://www.google.com/maps/search/?api=1&query=28+Maple+Pl+%23501,+Manhasset,+NY+11030",
+  mapsEmbedSrc:
+    "https://www.google.com/maps?q=28+Maple+Pl+%23501,+Manhasset,+NY+11030&output=embed",
   phoneDisplay: "+1 (716) 431-8173",
   phoneHref: "tel:+17164318173",
   email: "info@merakiintlcorp.com",
@@ -29,12 +34,17 @@ export default function ContactUsPage() {
   const [division, setDivision] = useState<Division>(DIVISIONS[0]);
   const [description, setDescription] = useState("");
 
-  const [copiedField, setCopiedField] = useState<"phone" | "email" | null>(null);
+  const [copiedField, setCopiedField] = useState<
+    "phone" | "email" | "address" | null
+  >(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const handleCopy = async (value: string, field: "phone" | "email") => {
+  const handleCopy = async (
+    value: string,
+    field: "phone" | "email" | "address"
+  ) => {
     try {
       await navigator.clipboard.writeText(value);
       setCopiedField(field);
@@ -120,6 +130,48 @@ export default function ContactUsPage() {
           >
             <h2 className="text-lg font-bold">Direct Contact</h2>
 
+            <div className="rounded-xl bg-[#F8FAFC] border border-gray-200 p-4 space-y-3">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                    Office Address
+                  </p>
+                  <p className="mt-1 text-sm font-semibold text-[#0F172A]">
+                    {CONTACT_DETAILS.addressDisplay}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleCopy(CONTACT_DETAILS.addressDisplay, "address")
+                  }
+                  className="shrink-0 rounded-lg border border-gray-300 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:bg-gray-50 cursor-pointer"
+                >
+                  {copiedField === "address" ? "Copied" : "Copy"}
+                </button>
+              </div>
+
+              <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+                <iframe
+                  title="Meraki Intl Corp Office Location Map"
+                  src={CONTACT_DETAILS.mapsEmbedSrc}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="h-52 w-full border-0"
+                />
+              </div>
+
+              <a
+                href={CONTACT_DETAILS.mapsQueryUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#063e63] hover:text-[#dd1c3f] transition"
+              >
+                <span>Open in Google Maps</span>
+                <span>→</span>
+              </a>
+            </div>
+
             <div className="rounded-xl bg-[#F8FAFC] border border-gray-200 p-4">
               <p className="text-xs font-bold uppercase tracking-wider text-gray-500">
                 Phone Number
@@ -185,7 +237,7 @@ export default function ContactUsPage() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center justify-center bg-[#1D63DC] hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
+                  className="inline-flex items-center justify-center bg-[#063e63] hover:bg-[#dd1c3f] text-white text-xs font-semibold px-4 py-2 rounded-lg transition cursor-pointer"
                 >
                   Send Another Inquiry
                 </button>
@@ -215,7 +267,7 @@ export default function ContactUsPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
-                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1D63DC]"
+                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#063e63]"
                   />
                 </div>
 
@@ -233,7 +285,7 @@ export default function ContactUsPage() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     required
-                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1D63DC]"
+                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#063e63]"
                   />
                 </div>
 
@@ -251,7 +303,7 @@ export default function ContactUsPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
-                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1D63DC]"
+                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#063e63]"
                   />
                 </div>
 
@@ -266,7 +318,7 @@ export default function ContactUsPage() {
                     id="inquiry-division"
                     value={division}
                     onChange={(e) => setDivision(e.target.value as Division)}
-                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-[#1D63DC]"
+                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:border-[#063e63]"
                   >
                     {DIVISIONS.map((item) => (
                       <option key={item} value={item}>
@@ -290,14 +342,14 @@ export default function ContactUsPage() {
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
                     required
-                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#1D63DC]"
+                    className="w-full border border-gray-200 rounded-lg px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#063e63]"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full bg-[#063e63] hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold py-3 rounded-lg transition cursor-pointer"
+                  className="w-full bg-[#063e63] hover:bg-[#dd1c3f] disabled:opacity-60 disabled:cursor-not-allowed text-white text-sm font-semibold py-3 rounded-lg transition cursor-pointer"
                 >
                   {submitting ? "Submitting..." : "Submit"}
                 </button>
