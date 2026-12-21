@@ -18,21 +18,21 @@ const Nav: React.FC = () => {
 
   return (
     <header className="w-full bg-white border-b border-gray-100 sticky top-0 z-40">
-      <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 sm:px-8 py-4">
-        {/* Left: Brand Logo */}
+      <nav className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-8 py-2.5 sm:py-4">
+        {/* Left: Brand Logo (Column) */}
         <Link
           href="/"
           onClick={closeSidebar}
-          className="flex flex-col inline-flex items-center  gap-3 cursor-pointer"
+          className="flex flex-col items-center gap-0.5 sm:gap-1.5 cursor-pointer shrink-0"
         >
           <img
             src="/logoo.webp"
             width={80}
             height={80}
             alt="Meridian Group"
-            className=" object-contain"
+            className="h-8 w-8 sm:h-14 sm:w-14 md:h-16 md:w-16 object-contain"
           />
-          <p>
+          <p className="text-[9px] sm:text-xs md:text-sm font-bold tracking-tight leading-none whitespace-nowrap">
             <span className="text-[#dd1c3f]">MERAKI</span>{" "}
             <span className="text-[#063e63]">INTL</span>{" "}
             <span className="text-[#dd1c3f]">CORP</span>
@@ -58,7 +58,7 @@ const Nav: React.FC = () => {
         <div className="hidden md:block">
           <Link
             href="/consultation"
-            className="inline-flex items-center justify-center bg-[#063e63] hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-md shadow-sm transition cursor-pointer"
+            className="inline-flex items-center justify-center bg-[#063e63] hover:bg-[#dd1c3f] text-white text-sm font-medium px-5 py-2.5 rounded-md shadow-sm transition cursor-pointer"
           >
             Request Consultation
           </Link>
@@ -119,15 +119,20 @@ const Nav: React.FC = () => {
                 <Link
                   href="/"
                   onClick={closeSidebar}
-                  className="flex items-center"
+                  className="flex flex-col items-start gap-1"
                 >
                   <img
                     src="/logoo.webp"
                     width={90}
                     height={90}
                     alt="Meridian Group"
-                    className="h-auto w-20 object-contain"
+                    className="h-10 w-10 object-contain"
                   />
+                  <span className="text-[10px] font-bold tracking-tight leading-none">
+                    <span className="text-[#dd1c3f]">MERAKI</span>{" "}
+                    <span className="text-[#063e63]">INTL</span>{" "}
+                    <span className="text-[#dd1c3f]">CORP</span>
+                  </span>
                 </Link>
                 <button
                   type="button"
@@ -188,7 +193,7 @@ const Nav: React.FC = () => {
                   <Link
                     href="/consultation"
                     onClick={closeSidebar}
-                    className="w-full inline-flex items-center justify-center bg-[#063e63] hover:bg-blue-700 text-white text-sm font-semibold px-5 py-3 rounded-lg shadow-sm transition"
+                    className="w-full inline-flex items-center justify-center bg-[#063e63] hover:bg-[#dd1c3f] text-white text-sm font-semibold px-5 py-3 rounded-lg shadow-sm transition"
                   >
                     Request Consultation
                   </Link>

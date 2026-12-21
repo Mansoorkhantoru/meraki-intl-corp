@@ -26,10 +26,10 @@ const SUB_SERVICE_LINKS = [
     label: "24/7 Truck Dispatching",
     href: "/divisions/transportation/24-7-truck-dispatching",
   },
-  {
-    label: "Uber & Lyft Rental Cars",
-    href: "/divisions/transportation/uber-and-lift-rental-cars",
-  },
+  // {
+  //   label: "Uber & Lyft Rental Cars",
+  //   href: "/divisions/transportation/uber-and-lift-rental-cars",
+  // },
   {
     label: "Construction Estimating",
     href: "/divisions/domestic-and-commercial-construction/estimating",

@@ -169,7 +169,7 @@ export default function ServicesPage() {
        
           <div className="mb-16">
             <h2 className="text-sm font-bold uppercase tracking-wider text-gray-500 mb-5">
-              Main Divisions (01 – 06)
+              Main Services
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
