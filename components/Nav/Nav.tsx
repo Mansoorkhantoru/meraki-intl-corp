@@ -119,7 +119,7 @@ const Nav: React.FC = () => {
                 <Link
                   href="/"
                   onClick={closeSidebar}
-                  className="flex flex-col items-start gap-1"
+                  className="flex flex-col items-center gap-1"
                 >
                   <img
                     src="/logoo.webp"
