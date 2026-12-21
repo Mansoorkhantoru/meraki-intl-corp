@@ -26,7 +26,7 @@ const Nav: React.FC = () => {
           className="flex flex-col inline-flex items-center  gap-3 cursor-pointer"
         >
           <img
-            src="/logo.webp"
+            src="/logoo.webp"
             width={80}
             height={80}
             alt="Meridian Group"
