@@ -75,7 +75,7 @@ export default function Home() {
               {/* Building Image */}
               <div className="overflow-hidden rounded-xl aspect-3/3 bg-slate-900">
                 <img
-                  src="/hero1.webp"
+                  src="/FinalHero.webp"
                   alt="Corporate Glass Building at Dusk"
                   className="w-full h-[100%] "
                 />
