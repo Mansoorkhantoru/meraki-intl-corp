@@ -36,15 +36,19 @@ export default function Home() {
             </div>
 
             {/* Main Heading */}
-           
+
             <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-[#0F172A] tracking-tight leading-[1.12] mb-6">
-               Multiple disciplines.   <br className="hidden sm:block" />
+              Multiple disciplines. <br className="hidden sm:block" />
               One standard of excellence.
             </h1>
 
             {/* Subtitle / Description */}
             <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl mb-8">
-            From residential and commercial construction to innovative software solutions, transportation, truck dispatching, and corporate immigration support — Meraki delivers integrated professional services built on expertise, integrity, and accountability.
+              From residential and commercial construction to innovative
+              software solutions, transportation, truck dispatching, and
+              corporate immigration support — Meraki delivers integrated
+              professional services built on expertise, integrity, and
+              accountability.
             </p>
 
             {/* Primary & Secondary Action Buttons */}
@@ -65,8 +69,6 @@ export default function Home() {
                 <span>→</span>
               </Link>
             </div>
-
-            
           </div>
 
           {/* Right Column (Image + Enterprise Dispatch Card) */}
@@ -104,14 +106,14 @@ export default function Home() {
       {/* Divisions & Capabilities Section */}
       <RevealOnScroll>
         <div id="divisions" className="scroll-mt-24">
-          <DivisionsSection  />
+          <DivisionsSection />
         </div>
       </RevealOnScroll>
       <RevealOnScroll>
         <AboutSection />
       </RevealOnScroll>
       <RevealOnScroll>
-          <ContactUsPage />
+        <ContactUsPage />
       </RevealOnScroll>
     </div>
   );
