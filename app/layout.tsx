@@ -23,6 +23,9 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico?v=3"],
     apple: [{ url: "/logoo.webp" }],
   },
+  verification: {
+    google: "oA3clEoeOtjfJhdwdq8izorFbgVjf64aaaaupEkd-Wc",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
